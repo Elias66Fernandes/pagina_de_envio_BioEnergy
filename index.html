@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulação de Pirólise - BioEnergyTech</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Contrail+One&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Estilos  -->
+  <link rel="stylesheet" href="simulator.css">
+</head>
+<body>
+
+<main class="simulator-main">
+  <div class="container py-5">
+    <div class="card p-4 shadow-lg simulator-card">
+      <h2 class="card-title text-center section-title mb-4">
+        <i class="bi bi-fire"></i> Simulador de Pirólise
+      </h2>
+
+      <!-- Progress -->
+      <div class="progress-container mb-4">
+        <div class="progress" style="height: 8px;">
+          <div class="progress-bar" role="progressbar" style="width: 20%;" aria-valuenow="20"
+            aria-valuemin="0" aria-valuemax="100"></div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <form id="pyrolysis-form">
+
+        <!-- Step 1 -->
+        <div class="step" data-step="1">
+          <h3 class="mb-3">
+            <i class="bi bi-tree"></i> Características da Biomassa
+          </h3>
+          <p class="mb-4 text-muted">Escolha ou insira os dados do combustível para a simulação.</p>
+
+          <div class="mb-3">
+            <label for="biomassType" class="form-label">Tipo de Biomassa</label>
+            <select class="form-select" id="biomassType" required>
+              <option value="">Selecione um tipo...</option>
+              <option value="sugarcane_bagasse">Bagaço de cana</option>
+              <option value="wood_chips">Cavaco</option>
+              <option value="babassu_husk">Casca de babaçu</option>
+              <option value="agricultural_residues">Resíduos agrícolas</option>
+              <option value="pellets">Pellets</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label for="humidity" class="form-label">Umidade (%)</label>
+            <input type="number" class="form-control" id="humidity" min="0" max="100" placeholder="Ex: 50" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="particleSize" class="form-label">Granulometria (mm)</label>
+            <input type="number" class="form-control" id="particleSize" min="0" placeholder="Tamanho médio das partículas">
+          </div>
+
+          <div class="mb-3">
+            <label for="ashContent" class="form-label">Teor de Cinzas (%)</label>
+            <input type="number" class="form-control" id="ashContent" min="0" max="100" placeholder="Ex: 5">
+          </div>
+
+          <div class="mb-3">
+            <label for="density" class="form-label">Densidade Aparente (kg/m³)</label>
+            <input type="number" class="form-control" id="density" min="0" placeholder="Ex: 250">
+          </div>
+
+          <div class="mb-3">
+            <label for="calorificValue" class="form-label">Poder Calorífico (MJ/kg)</label>
+            <input type="number" class="form-control" id="calorificValue" min="0" placeholder="Pode ser estimado">
+          </div>
+
+          <div class="d-flex justify-content-end mt-4">
+            <button type="button" class="btn btn-primary next-step">
+              Próximo <i class="bi bi-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step" data-step="2" style="display: none;">
+          <h3 class="mb-3">
+            <i class="bi bi-gear"></i> Condições Operacionais
+          </h3>
+          <p class="mb-4 text-muted">Simplifique a parametrização do reator com os sliders.</p>
+
+          <div class="mb-3">
+            <label for="temperature" class="form-label">Temperatura de Operação (°C): <span id="tempValue">500</span></label>
+            <input type="range" class="form-range" id="temperature" min="200" max="900" step="10" value="500">
+          </div>
+
+          <div class="mb-3">
+            <label for="feedRate" class="form-label">Taxa de Alimentação (kg/h): <span id="feedValue">500</span></label>
+            <input type="range" class="form-range" id="feedRate" min="100" max="2000" step="50" value="500">
+          </div>
+
+          <div class="mb-3">
+            <label for="airFlow" class="form-label">Vazão de Ar (m³/h): <span id="airValue">100</span></label>
+            <input type="range" class="form-range" id="airFlow" min="50" max="1000" step="10" value="100">
+          </div>
+
+          <div class="mb-3">
+            <label for="residenceTime" class="form-label">Tempo de Residência (min): <span id="residenceValue">30</span></label>
+            <input type="range" class="form-range" id="residenceTime" min="5" max="120" step="1" value="30">
+          </div>
+
+          <div class="mb-3">
+            <label for="pressure" class="form-label">Pressão de Operação (bar): <span id="pressureValue">1</span></label>
+            <input type="range" class="form-range" id="pressure" min="1" max="5" step="0.1" value="1">
+          </div>
+
+          <div class="d-flex justify-content-between mt-4">
+            <button type="button" class="btn btn-secondary prev-step"><i class="bi bi-arrow-left"></i> Voltar</button>
+            <button type="button" class="btn btn-primary next-step">Próximo <i class="bi bi-arrow-right"></i></button>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step" data-step="3" style="display: none;">
+          <h3 class="mb-3">
+            <i class="bi bi-graph-up-arrow"></i> Dados de Saída
+          </h3>
+          <p class="mb-4 text-muted">O que você quer visualizar no relatório final?</p>
+
+          <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" id="outputSimple" checked>
+            <label class="form-check-label" for="outputSimple">
+              Saída Simplificada (Eficiência e Balanço Energético)
+            </label>
+          </div>
+
+          <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" id="outputAdvanced">
+            <label class="form-check-label" for="outputAdvanced">
+              Saída Avançada (com Emissões Detalhadas)
+            </label>
+          </div>
+
+          <div class="d-flex justify-content-between mt-4">
+            <button type="button" class="btn btn-secondary prev-step"><i class="bi bi-arrow-left"></i> Voltar</button>
+            <button type="button" class="btn btn-primary next-step">Próximo <i class="bi bi-arrow-right"></i></button>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="step" data-step="4" style="display: none;">
+          <h3 class="mb-3">
+            <i class="bi bi-currency-dollar"></i> Cenário Econômico
+          </h3>
+          <p class="mb-4 text-muted">Conecte a simulação técnica com a análise financeira.</p>
+
+          <div class="mb-3">
+            <label for="biomassPrice" class="form-label">Preço da Biomassa (R$/ton)</label>
+            <input type="number" class="form-control" id="biomassPrice" placeholder="Valor do mercado" min="0">
+            <div class="form-text">O software pode puxar valores médios de mercado.</div>
+          </div>
+
+          <div class="mb-3">
+            <label for="energyPrice" class="form-label">Preço da Energia Elétrica (R$/MWh)</label>
+            <input type="number" class="form-control" id="energyPrice" placeholder="Valor do mercado" min="0">
+          </div>
+
+          <div class="mb-3">
+            <label for="carbonCredit" class="form-label">Valor do Crédito de Carbono (R$/ton CO₂)</label>
+            <input type="number" class="form-control" id="carbonCredit" placeholder="Valor do mercado" min="0">
+          </div>
+
+          <div class="d-flex justify-content-between mt-4">
+            <button type="button" class="btn btn-secondary prev-step"><i class="bi bi-arrow-left"></i> Voltar</button>
+            <button type="button" class="btn btn-primary next-step">Próximo <i class="bi bi-arrow-right"></i></button>
+          </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="step" data-step="5" style="display: none;">
+          <h3 class="mb-3">
+            <i class="bi bi-cloud-sun"></i> Condições Ambientais
+          </h3>
+          <p class="mb-4 text-muted">Variáveis externas que afetam a simulação.</p>
+
+          <div class="mb-3">
+            <label for="location" class="form-label">Localização Geográfica</label>
+            <input type="text" class="form-control" id="location" placeholder="Ex: São Paulo, SP">
+            <div class="form-text">O software pode importar dados climáticos da sua cidade.</div>
+          </div>
+
+          <div class="mb-3">
+            <label for="ambientTemp" class="form-label">Temperatura Ambiente (°C)</label>
+            <input type="number" class="form-control" id="ambientTemp" placeholder="Valor médio">
+          </div>
+
+          <div class="mb-3">
+            <label for="airHumidity" class="form-label">Umidade Relativa do Ar (%)</label>
+            <input type="number" class="form-control" id="airHumidity" min="0" max="100" placeholder="Valor médio">
+          </div>
+
+          <div class="d-flex justify-content-between mt-4">
+            <button type="button" class="btn btn-secondary prev-step"><i class="bi bi-arrow-left"></i> Voltar</button>
+            <button type="submit" class="btn btn-success"><i class="bi bi-play-circle"></i> Iniciar Simulação</button>
+          </div>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</main>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="simulador.js"></script>
+</body>
+</html>
