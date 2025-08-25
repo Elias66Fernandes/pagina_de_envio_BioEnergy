@@ -1,0 +1,111 @@
+:root {
+    --primary-dark: #0d0e04;
+    --primary-green: #0ae9c1;
+    --secundary-green: #a2e436; /* Cor principal */
+    --secondary-yellow: #c8b600;
+    --accent-pink: #ff03b9;
+    --accent-blue: #223abf;
+    --accent-purple: #7b245a;
+    --white: #ffffff;
+    --light-gray: #f8f9fa;
+    --medium-gray: #6c757d;
+    --dark-gray: #343a40;
+}
+
+/* Card com destaque */
+.simulator-card {
+    border: none;
+    border-radius: 1.2rem;
+    background: var(--white);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.simulator-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+}
+
+
+
+
+/* Títulos */
+.section-title {
+    color: var(--secundary-green);
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+
+.section-title {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 2rem;
+
+    background: linear-gradient(90deg, #ff7e00, #ff3c00, #ffb800, var(--secundary-green));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+}
+
+/* Inputs */
+.form-control, .form-select {
+    border: 2px solid var(--light-gray);
+    border-radius: 0.6rem;
+    transition: all 0.3s ease;
+}
+.form-control:focus, .form-select:focus {
+    border-color: var(--secundary-green);
+    box-shadow: 0 0 12px rgba(162, 228, 54, 0.4);
+}
+
+/* Botões */
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-green), var(--accent-blue));
+    border: none;
+    color: var(--white);
+    font-weight: 600;
+    border-radius: 2rem;
+    padding: 0.6rem 1.4rem;
+}
+.btn-primary:hover {
+    background: linear-gradient(135deg, var(--accent-blue), var(--primary-green));
+    transform: scale(1.05);
+}
+
+.btn-secondary {
+    background-color: var(--dark-gray);
+    color: var(--white);
+    border: none;
+    border-radius: 2rem;
+}
+.btn-secondary:hover {
+    background-color: var(--medium-gray);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, var(--secundary-green), var(--secondary-yellow));
+    border: none;
+    color: var(--primary-dark);
+    font-weight: 600;
+    border-radius: 2rem;
+    padding: 0.6rem 1.4rem;
+}
+.btn-success:hover {
+    background: linear-gradient(135deg, var(--secondary-yellow), var(--secundary-green));
+    transform: scale(1.05);
+}
+
+/* Barra de progresso */
+.progress {
+    background-color: rgba(255,255,255,0.3);
+    border-radius: 1rem;
+}
+.progress-bar {
+    background: linear-gradient(90deg, var(--secundary-green), var(--primary-green));
+    border-radius: 1rem;
+}
